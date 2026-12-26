@@ -14,7 +14,7 @@ Aplikasi berbasis browser (Google Colab) yang mengubah foto produk (dengan hak p
 
 ## Roadmap
 - [x] Phase 1: GitHub & Colab setup
-- [ ] Phase 2: Foto produk → video MP4
+- [x] Phase 2: Foto produk → video MP4
 - [ ] Phase 3: Variasi kreatif
 - [ ] Phase 4: Caption & hashtag generator
 - [ ] Phase 5: Batch processing & ZIP export
