@@ -4,6 +4,25 @@ Semua perubahan penting pada proyek ini dicatat di file ini.
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [0.7.0] - 2026-12-29
+
+### Added
+- Fase 7 selesai: gerakan kamera bervariasi per variasi video.
+- `MOTION_MAP` di `video_factory.py`: memetakan variasi → gerakan.
+- Fungsi `_build_motion_filter()` mendukung 4 gerakan: `zoom_in`, `zoom_out`, `pan`, `pan_zoom` (orbit).
+- Gerakan per variasi:
+  - Problem-Solution → `pan_zoom` (orbit: kanan → kiri + zoom in)
+  - Feature Explanation → `zoom_in`
+  - Product Detail → `pan`
+  - Buyer Consideration → `zoom_out`
+  - Product Usage → `pan_zoom` (orbit)
+- ZIP bundle (`output_bundle_mazero.zip`) dibuat ulang dengan video gerakan baru (9,76 MB).
+
+### Changed
+- `render_video()` sekarang punya parameter `motion`.
+- `make_variation()` dan `make_all()` otomatis memilih gerakan sesuai `MOTION_MAP`.
+- 
+
 ## [Unreleased]
 
 ### Added
