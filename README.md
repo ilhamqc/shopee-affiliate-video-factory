@@ -22,7 +22,7 @@ Aplikasi berbasis browser (Google Colab) yang mengubah foto produk (dengan hak p
 - [x] Phase 3: Variasi kreatif
 - [x] Phase 4: Caption & hashtag generator
 - [x] Phase 5: Batch processing & ZIP export
-- [ ] Phase 6: Test, optimize, dokumentasi
+- [x] Phase 6: Test, optimize & document
 
 ## Catatan
 - Budget target: Rp0
