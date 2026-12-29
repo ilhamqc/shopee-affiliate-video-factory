@@ -24,3 +24,18 @@ Aplikasi berbasis browser (Google Colab) yang mengubah foto produk (dengan hak p
 - Budget target: Rp0
 - Dikembangkan dari Android browser
 - Patuh pada kebijakan Shopee Affiliate & Shopee Video
+
+---
+
+## Cara Pakai
+
+### 1. Buka Notebook di Google Colab
+- Upload foto produk ke Google Drive, folder `shopee_factory/` (misal `1.jpg`).
+- Buat notebook Colab baru, atau buka notebook yang sudah ada di repo ini.
+
+### 2. Mount Google Drive
+Jalankan sel ini setiap kali memulai sesi baru di Colab:
+
+```python
+from google.colab import drive
+drive.mount('/content/drive')
