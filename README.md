@@ -1,5 +1,9 @@
 # Shopee Affiliate Video Factory
+**Status:** ✅ Versi 1.0 — Fase 1–5 selesai. Fase 6 (dokumentasi & testing) sedang berjalan.
 
+**Video output:** 5 variasi kreatif per produk (Problem-Solution, Feature Explanation, Product Detail, Buyer Consideration, Product Usage), format MP4 1080×1920, durasi 15 detik.
+
+**Cara mulai cepat:** lihat bagian [Cara Pakai](#cara-pakai) di bawah.
 Browser-first, open-source tool to convert authorized product photos into original vertical promotional videos.
 
 ## Tujuan
