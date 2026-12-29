@@ -1,5 +1,5 @@
 # Shopee Affiliate Video Factory
-**Status:** ✅ Versi 1.0 — Fase 1–5 selesai. Fase 6 (dokumentasi & testing) sedang berjalan.
+**Status:** ✅ Versi 2.0 — Fase 1–7 selesai. Video dengan gerakan kamera bervariasi (pan, zoom out, orbit).
 
 **Video output:** 5 variasi kreatif per produk (Problem-Solution, Feature Explanation, Product Detail, Buyer Consideration, Product Usage), format MP4 1080×1920, durasi 15 detik.
 
