@@ -1,6 +1,6 @@
 # Shopee Affiliate Video Factory
 
-**Status:** ✅ Versi 4.0 — Fase 1–9 selesai. Video multi-foto dengan transisi crossfade, gerakan kamera berbeda per scene, dan teks bergerak otomatis.
+**Status:** ✅ Versi 5.0 — Fase 1–10 selesai. Video multi-foto dengan transisi, gerakan kamera bervariasi, teks bergerak, dan copywriting manual (plus modul AI opsional).
 
 **Video output:** 5 variasi kreatif per produk (Problem-Solution, Feature Explanation, Product Detail, Buyer Consideration, Product Usage), format MP4 1080×1920, durasi 15 detik.
 
