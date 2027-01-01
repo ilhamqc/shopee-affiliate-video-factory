@@ -4,29 +4,25 @@ Semua perubahan penting pada proyek ini dicatat di file ini.
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
-## [0.7.0] - 2026-12-29
-
-## [0.8.0] - 2027-01-01
+## [0.9.0] - 2027-01-01
 
 ### Added
-- Fase 8 selesai: teks bergerak otomatis via `drawtext` (menggantikan overlay PNG statis).
-- Animasi teks berbeda per elemen: fade in (hook), slide kanan (nama produk), slide bawah + fade (CTA), fade in bertahap (baris detail).
-- Timing jeda 3 detik antar teks: hook 0s, produk 3s, detail 6s, CTA 9s.
-- Auto-wrap untuk teks panjang (hook & baris detail) agar tidak terpotong.
-- Spacing dinamis pada Feature Explanation agar teks tidak overlap.
-- Fungsi `_build_drawtext_filters()` untuk tiap variasi.
-- `render_video()` diubah: menerima `bg_path` + `drawtext_filters`.
+- Fase 9 selesai: multi-foto + transisi crossfade.
+- Field `photos` di `product_data.json` (daftar foto, misal `["1.jpg", "2.jpg", "3.jpg"]`).
+- `SCENE_MOTIONS`: gerakan kamera berbeda per scene per variasi.
+- `render_scene()` dan `render_multi_photo()` di `video_factory.py`.
+- Crossfade 0.5 detik antar scene via filter `xfade`.
+- Teks bergerak (drawtext) diterapkan setelah xfade — tetap diam saat transisi.
+- Backward compatibility: jika `photos` kosong/1 foto, fallback ke single-photo.
 
 ### Changed
-- Modul dinaikkan ke v3.0: background bersih (`bg_*_clean.jpg`) + teks digambar FFmpeg.
-- Tidak ada lagi `frame_*_cw_text.png` (overlay PNG).
-- `MOTION_MAP` tetap: problem_solution/usage=pan_zoom, feature=floating, detail=rotating, buyer=zoom_out.
-- ZIP bundle dibuat ulang dengan teks bergerak.
+- Modul dinaikkan ke v4.0.
+- Struktur scene per variasi (3 foto × ~5.5 detik + 2 crossfade = 15 detik).
+- ZIP bundle dibuat ulang dengan video multi-foto (18.68 MB).
 
-### Fixed
-- Teks hook terpotong (dipecah jadi beberapa baris via `_split_lines`).
-- Teks fitur overlap (spacing dinamis via return `y_next` dari `add_line`).
-
+### Removed
+- File perantara multi-foto (`bg_multi_*`, `scene_*`) dihapus setelah render.
+- File tes `test_multi_xfade.mp4` dihapus.
 
 ## [Unreleased]
 
