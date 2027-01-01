@@ -4,25 +4,29 @@ Semua perubahan penting pada proyek ini dicatat di file ini.
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
-## [0.10.0] - 2027-01-01
+## [0.11.0] - 2027-01-01
 
 ### Added
-- Fase 10 selesai: modul AI copywriting (opsional) — `ai_copywriting.py` (OpenRouter) dan `ai_copywriting_gemini.py` (Gemini multimodal).
-- Validasi klaim otomatis (`validate_claims`): banned words, struktur JSON, harga/diskon tak terverifikasi, panjang hook.
-- Fallback ke rule-based bila AI gagal validasi.
-- Mode copywriting manual via `copywriting.json` — direkomendasikan untuk produksi rutin (cepat, tanpa API, tanpa antrean).
-- Fungsi `print_review()` untuk review manual sebelum posting.
-- Soften klaim otomatis ("atasi" → "bantu ringankan").
+- Fase 11 selesai: voiceover otomatis via Edge TTS (Ardi Neural, tweaked: pitch +5Hz, volume -10%).
+- Modul `voiceover_factory.py`:
+  - `get_voiceover_spec()` — 4 titik narasi per variasi (0s, 3s, 6s, 9s)
+  - `generate_voiceover_segments()` — auto-rate (+8% → +15% → +25% → +35%) sampai durasi muat
+  - `attach_voiceover()` — gabung audio ke video via adelay + amix
+  - `attach_all_voiceovers()` — terapkan ke semua 5 video
+- Retry + backoff untuk mengatasi error `ConnectionClosedBeforeAudio` dari Edge TTS.
+- Delay 1.5s antar segmen untuk menghindari rate limit.
+- Shorten hooks[2] ("MAZERO 280 gram") dan hooks[3] ("Jamu terdaftar POM") agar muat di 2.8s tanpa rate tinggi.
+- Semua segmen akhirnya @ +8% (natural, tidak tergesa-gesa).
 
 ### Changed
-- Alur produksi: `copywriting.json` (manual/AI) → `video_factory.make_all` → ZIP.
-- Modul video_factory tetap v4.0 (tidak diubah).
-- ZIP bundle final: 18.4 MB.
+- Video final: `video_*_cw_vo.mp4` (5 file dengan voiceover).
+- ZIP bundle final: 18.78 MB (5 video voiceover + 2 JSON).
+- File perantara (bg_multi, scene, seg audio, test) dihapus setelah render.
 
 ### Lesson Learned
-- AI gratis (OpenRouter router / Gemini free) kadang lambat / rate-limited / JSON invalid — tidak cocok untuk produksi massal.
-- Copywriting manual + validasi = alur paling andal dan bisa diprediksi.
-- AI tetap berguna untuk cari ide (copy-paste hasilnya ke manual).
+- Edge TTS bisa rate-limit/putus koneksi — perlu retry + delay.
+- Teks hook untuk narasi harus pendek (~35 char) agar narasi natural di rate rendah.
+- Prinsip: tidak semua teks layar harus dinarasikan — hanya yang muat di slot waktunya.
 
 ### Removed
 - File perantara multi-foto (`bg_multi_*`, `scene_*`) dihapus setelah render.
