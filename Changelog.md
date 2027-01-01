@@ -4,21 +4,25 @@ Semua perubahan penting pada proyek ini dicatat di file ini.
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
-## [0.9.0] - 2027-01-01
+## [0.10.0] - 2027-01-01
 
 ### Added
-- Fase 9 selesai: multi-foto + transisi crossfade.
-- Field `photos` di `product_data.json` (daftar foto, misal `["1.jpg", "2.jpg", "3.jpg"]`).
-- `SCENE_MOTIONS`: gerakan kamera berbeda per scene per variasi.
-- `render_scene()` dan `render_multi_photo()` di `video_factory.py`.
-- Crossfade 0.5 detik antar scene via filter `xfade`.
-- Teks bergerak (drawtext) diterapkan setelah xfade — tetap diam saat transisi.
-- Backward compatibility: jika `photos` kosong/1 foto, fallback ke single-photo.
+- Fase 10 selesai: modul AI copywriting (opsional) — `ai_copywriting.py` (OpenRouter) dan `ai_copywriting_gemini.py` (Gemini multimodal).
+- Validasi klaim otomatis (`validate_claims`): banned words, struktur JSON, harga/diskon tak terverifikasi, panjang hook.
+- Fallback ke rule-based bila AI gagal validasi.
+- Mode copywriting manual via `copywriting.json` — direkomendasikan untuk produksi rutin (cepat, tanpa API, tanpa antrean).
+- Fungsi `print_review()` untuk review manual sebelum posting.
+- Soften klaim otomatis ("atasi" → "bantu ringankan").
 
 ### Changed
-- Modul dinaikkan ke v4.0.
-- Struktur scene per variasi (3 foto × ~5.5 detik + 2 crossfade = 15 detik).
-- ZIP bundle dibuat ulang dengan video multi-foto (18.68 MB).
+- Alur produksi: `copywriting.json` (manual/AI) → `video_factory.make_all` → ZIP.
+- Modul video_factory tetap v4.0 (tidak diubah).
+- ZIP bundle final: 18.4 MB.
+
+### Lesson Learned
+- AI gratis (OpenRouter router / Gemini free) kadang lambat / rate-limited / JSON invalid — tidak cocok untuk produksi massal.
+- Copywriting manual + validasi = alur paling andal dan bisa diprediksi.
+- AI tetap berguna untuk cari ide (copy-paste hasilnya ke manual).
 
 ### Removed
 - File perantara multi-foto (`bg_multi_*`, `scene_*`) dihapus setelah render.
