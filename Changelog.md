@@ -6,22 +6,27 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [0.7.0] - 2026-12-29
 
+## [0.8.0] - 2027-01-01
+
 ### Added
-- Fase 7 selesai: gerakan kamera bervariasi per variasi video.
-- `MOTION_MAP` di `video_factory.py`: memetakan variasi → gerakan.
-- Fungsi `_build_motion_filter()` mendukung 4 gerakan: `zoom_in`, `zoom_out`, `pan`, `pan_zoom` (orbit).
-- Gerakan per variasi:
-  - Problem-Solution → `pan_zoom` (orbit: kanan → kiri + zoom in)
-  - Feature Explanation → `zoom_in`
-  - Product Detail → `pan`
-  - Buyer Consideration → `zoom_out`
-  - Product Usage → `pan_zoom` (orbit)
-- ZIP bundle (`output_bundle_mazero.zip`) dibuat ulang dengan video gerakan baru (9,76 MB).
+- Fase 8 selesai: teks bergerak otomatis via `drawtext` (menggantikan overlay PNG statis).
+- Animasi teks berbeda per elemen: fade in (hook), slide kanan (nama produk), slide bawah + fade (CTA), fade in bertahap (baris detail).
+- Timing jeda 3 detik antar teks: hook 0s, produk 3s, detail 6s, CTA 9s.
+- Auto-wrap untuk teks panjang (hook & baris detail) agar tidak terpotong.
+- Spacing dinamis pada Feature Explanation agar teks tidak overlap.
+- Fungsi `_build_drawtext_filters()` untuk tiap variasi.
+- `render_video()` diubah: menerima `bg_path` + `drawtext_filters`.
 
 ### Changed
-- `render_video()` sekarang punya parameter `motion`.
-- `make_variation()` dan `make_all()` otomatis memilih gerakan sesuai `MOTION_MAP`.
-- 
+- Modul dinaikkan ke v3.0: background bersih (`bg_*_clean.jpg`) + teks digambar FFmpeg.
+- Tidak ada lagi `frame_*_cw_text.png` (overlay PNG).
+- `MOTION_MAP` tetap: problem_solution/usage=pan_zoom, feature=floating, detail=rotating, buyer=zoom_out.
+- ZIP bundle dibuat ulang dengan teks bergerak.
+
+### Fixed
+- Teks hook terpotong (dipecah jadi beberapa baris via `_split_lines`).
+- Teks fitur overlap (spacing dinamis via return `y_next` dari `add_line`).
+
 
 ## [Unreleased]
 
